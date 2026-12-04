@@ -6,6 +6,6 @@
 <path d="M0 215L800 65M0 410L800 260" stroke="#b8c2c6" stroke-width="7"/>
 <polygon points="0 570 800 420 800 580 0 580" fill="#bec5c7"/>
 <path d="M0 570L800 420" stroke="#f5f4ec" stroke-width="12"/>
-<rect x="48" y="45" width="510" height="130" rx="2" fill="#0b2238" opacity=".92"/>
-<text x="75" y="97" font-size="25" fill="#d8e3e8" font-family="Arial,sans-serif" letter-spacing="3">INTERIOR WALL SYSTEM</text>
-<text x="75" y="144" font-size="24" fill="white" font-family="Arial,sans-serif">CONCEPT VISUAL</text></svg>
+
+
+</svg>

@@ -45,11 +45,17 @@ const fieldWraps = {
   loss: byId("loss-wrap"),
   stalls: byId("stalls-wrap")
 };
+const productNames = {
+  stone: "석재단열패널",
+  interior: "실내벽체단열패널",
+  floor: "SPC 마루",
+  cubicle: "화장실 큐비클"
+};
 const specLabels = {
-  "석재단열패널": "제품 조건 (석재 종류·단열재·두께 등)",
-  "실내벽체단열패널": "제품 조건 (단열재·두께·표면 마감 등)",
-  "SPC 마루": "제품 조건 (두께·컬러·패턴 등)",
-  "화장실 큐비클": "제품 조건 (규격·재질·부속품 등)"
+  stone: "제품 조건 (석재 종류·단열재·두께 등)",
+  interior: "제품 조건 (단열재·두께·표면 마감 등)",
+  floor: "제품 조건 (두께·컬러·패턴 등)",
+  cubicle: "제품 조건 (규격·재질·부속품 등)"
 };
 
 const format = (n, digits=2) => n.toLocaleString("ko-KR", {
@@ -57,7 +63,7 @@ const format = (n, digits=2) => n.toLocaleString("ko-KR", {
 });
 
 function getQuote() {
-  const isCubicle = product.value === "화장실 큐비클";
+  const isCubicle = product.value === "cubicle";
   const rawArea = Math.max(0, Number(area.value) || 0);
   const sqm = rawArea * (unit.value === "pyeong" ? 3.305785 : 1);
   const lossPercent = Math.max(0, Math.min(100, Number(loss.value) || 0));
@@ -73,7 +79,7 @@ function renderQuote() {
   for (const name of ["unit", "area", "loss"]) fieldWraps[name].hidden = q.isCubicle;
   fieldWraps.stalls.hidden = !q.isCubicle;
   specLabel.textContent = specLabels[product.value] || "제품 조건";
-  const insulationProduct = ["석재단열패널", "실내벽체단열패널"].includes(product.value);
+  const insulationProduct = ["stone", "interior"].includes(product.value);
   locationGuide.textContent = insulationProduct
     ? "단열패널은 현장 지역과 건축물 용도·설계 조건에 따라 필요한 단열 사양이 달라질 수 있습니다. 지역 정보만으로 단열재와 견적이 자동 확정되지는 않으며, 담당자가 검토 후 안내합니다."
     : "설치 지역은 납품 운송 조건 및 현장 상담을 위한 정보입니다. 최종 견적은 담당자 확인 후 안내합니다.";
@@ -110,7 +116,7 @@ function makeRequestText() {
   const rows = [
     "[석산리노베이션 견적 요청 초안]",
     "",
-    `제품: ${product.value}`,
+    `제품: ${productNames[product.value] || "제품 확인 필요"}`,
     `설치 현장 지역: ${siteRegion.value} ${siteDistrict.value.trim()}`,
     `견적 받는 분: ${receiverName.value.trim()}`,
     `견적 받는 분 전화번호: ${receiverPhone.value.trim()}`,

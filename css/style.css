@@ -342,3 +342,15 @@ h2 em{font-style:normal;color:#42617a}
   #brochure-progress-bar{animation:none!important}
   .brochure-dots button::before{transition:none}
 }
+
+/* v2.4 — 카드 제목 가독성 및 모바일 견적 폼 안정화 */
+.product-body h3 { overflow-wrap: break-word; word-break: keep-all; }
+.product-photo img[src$="interior-concept.svg"],
+.product-photo img[src$="cubicle-concept.svg"] { object-position: center; }
+@media (max-width:620px) {
+  .product-card { min-width:0; }
+  .product-body { min-height:0; }
+  .product-body h3 { font-size:clamp(15px,4vw,17px); }
+  .product-action { line-height:1.5; }
+  .brochure-showcase { width:100%; }
+}
