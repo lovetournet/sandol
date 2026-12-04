@@ -46,13 +46,13 @@ const fieldWraps = {
   stalls: byId("stalls-wrap")
 };
 const productNames = {
-  stone: "석재단열패널",
+  stone: "석제단열패널",
   interior: "실내벽체단열패널",
   floor: "SPC 마루",
   cubicle: "화장실 큐비클"
 };
 const specLabels = {
-  stone: "제품 조건 (석재 종류·단열재·두께 등)",
+  stone: "제품 조건 (석제 종류·단열재·두께 등)",
   interior: "제품 조건 (단열재·두께·표면 마감 등)",
   floor: "제품 조건 (두께·컬러·패턴 등)",
   cubicle: "제품 조건 (규격·재질·부속품 등)"
